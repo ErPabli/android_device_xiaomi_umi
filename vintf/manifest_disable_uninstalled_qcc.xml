@@ -1,0 +1,9 @@
+<manifest version="1.0" type="framework">
+    <!-- Legacy UMI uses vendor GNSS blobs. QSSI's system QCC HAL is not
+         installed by this product. Remove only its inherited declaration;
+         keep vendor QCC and the GNSS client libraries untouched. -->
+    <hal format="hidl" override="true">
+        <name>vendor.qti.hardware.qccsyshal</name>
+        <transport>hwbinder</transport>
+    </hal>
+</manifest>
