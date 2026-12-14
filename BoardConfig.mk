@@ -40,3 +40,7 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
 # Inherit from the proprietary version
 include vendor/xiaomi/umi/BoardConfigVendor.mk
+
+# CLO-UMI-1291: QSSI declares the uninstalled system QCC HAL.
+# Merge this after the QSSI system manifest, without altering vendor GNSS.
+DEVICE_FRAMEWORK_MANIFEST_FILE += $(DEVICE_PATH)/vintf/manifest_disable_uninstalled_qcc.xml
