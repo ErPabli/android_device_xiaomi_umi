@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="clo_frp_title">Verificar la propiedad del dispositivo</string>
+    <string name="clo_frp_description">Utiliza el bloqueo de pantalla anterior para verificar la propiedad del dispositivo.</string>
+    <string name="clo_frp_blocked">La protección contra restablecimiento de fábrica está activa y no se pudo verificar el bloqueo de pantalla anterior. Puedes reintentar o continuar sin verificar. Si continúas, el dispositivo funciona con normalidad, pero no podrás crear un bloqueo de pantalla ni una huella nuevos hasta que se elimine la protección (por ejemplo, borrando la partición \'frp\' desde el recovery). No se necesita cuenta de Google.</string>
+    <string name="clo_frp_retry">Reintentar</string>
+    <string name="clo_frp_continue">Continuar de todos modos</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="clo_frp_title">驗證裝置所有權</string>
+    <string name="clo_frp_description">請使用之前的螢幕鎖驗證裝置所有權。</string>
+    <string name="clo_frp_blocked">裝置已啟用恢復原廠設定保護，且無法驗證先前的螢幕鎖。您可以重試，或不驗證直接繼續。繼續後裝置可正常使用，但在清除該保護之前（例如在 Recovery 中清除 frp 分割區），將無法設定新的螢幕鎖或指紋。不需要 Google 帳戶。</string>
+    <string name="clo_frp_retry">重試</string>
+    <string name="clo_frp_continue">仍要繼續</string>
+</resources>

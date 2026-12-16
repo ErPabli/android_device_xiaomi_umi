@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="clo_frp_title">Verify device ownership</string>
+    <string name="clo_frp_description">Use the previous screen lock to verify ownership of this device.</string>
+    <string name="clo_frp_blocked">Factory reset protection is active and the previous screen lock could not be verified. You can retry, or continue without verifying. If you continue, the device works normally, but you will not be able to set a new screen lock or fingerprint until the protection is cleared (for example, by erasing the \'frp\' partition from recovery). No Google account is required.</string>
+    <string name="clo_frp_retry">Retry</string>
+    <string name="clo_frp_continue">Continue anyway</string>
+</resources>
