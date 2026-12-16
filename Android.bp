@@ -9,3 +9,14 @@ soong_namespace {
         "device/xiaomi/sm8250-common",
     ],
 }
+
+// CLO-UMI-1054: keep the original Google GMS configuration, but override
+// WebView provider preference for this one product. Android 17 picks only
+// the first availableByDefault provider, and GoogleWebView64 was excluded.
+// Product partition + higher static priority outranks GmsConfigOverlayCommon.
+runtime_resource_overlay {
+    name: "CLOUmiWebViewProviderOverlay",
+    product_specific: true,
+    manifest: "rro_overlays/CLOUmiWebViewProviderOverlay/AndroidManifest.xml",
+    resource_dirs: ["rro_overlays/CLOUmiWebViewProviderOverlay/res"],
+}

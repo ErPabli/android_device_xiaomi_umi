@@ -1,0 +1,14 @@
+cc_binary {
+    name: "umi_keymaster_storage_probe",
+    vendor: true,
+    compile_multilib: "64",
+    installable: false,
+    srcs: ["main.cpp"],
+    shared_libs: [
+        "android.hardware.keymaster@4.0",
+        "libhidlbase",
+        "libutils",
+    ],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    // Explicitly built and manually invoked only; no init service or product package.
+}

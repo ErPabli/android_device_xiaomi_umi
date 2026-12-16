@@ -1,0 +1,63 @@
+# CLO-UMI-12 v2: persistent diagnostic markers in /metadata/bootstat.
+# Installed into system_ext to run file operations as core init.
+# Diagnostic only: does not access /metadata/vold or /data.
+
+on early-init
+    mkdir /metadata/bootstat 0750 system log
+    write /metadata/bootstat/clo_umi_trace_v2_early_init CLO_UMI_799_EARLY_INIT
+    write /dev/kmsg CLO_UMI_799_EARLY_INIT
+
+on init
+    write /metadata/bootstat/clo_umi_trace_v2_init CLO_UMI_799_INIT
+    write /dev/kmsg CLO_UMI_799_INIT
+
+on fs
+    # CLO-UMI-799: overwrite pre-existing v2 markers with unique build-stage values.
+    write /metadata/bootstat/clo_umi_trace_v2_fs CLO_UMI_799_FS_ENTER
+    write /dev/kmsg CLO_UMI_799_FS_ENTER
+
+on post-fs
+    # CLO-UMI-488: independent cache marker; no access to /data or encryption keys.
+    write /cache/clo_umi_488_stage CLO_UMI_488_POST_FS
+    # CLO-UMI-799: reuse pre-existing post_fs marker; avoid creating a new inode.
+    write /metadata/bootstat/clo_umi_trace_v2_post_fs CLO_UMI_799_POST_FS_ENTER
+    write /dev/kmsg CLO_UMI_799_POST_FS_ENTER
+
+on late-fs
+    write /cache/clo_umi_488_stage CLO_UMI_488_LATE_FS
+    write /metadata/bootstat/clo_umi_trace_v2_post_fs CLO_UMI_799_LATE_FS_ENTER
+    write /dev/kmsg CLO_UMI_799_LATE_FS_ENTER
+
+on post-fs-data
+    write /cache/clo_umi_488_stage CLO_UMI_488_POST_FS_DATA
+    write /metadata/bootstat/clo_umi_trace_v2_post_fs CLO_UMI_799_POST_FS_DATA_ENTER
+    write /dev/kmsg CLO_UMI_799_POST_FS_DATA_ENTER
+
+on early-boot
+    write /cache/clo_umi_488_stage CLO_UMI_488_EARLY_BOOT
+    write /metadata/bootstat/clo_umi_trace_v2_early_boot reached
+
+on boot
+    write /cache/clo_umi_488_stage CLO_UMI_488_BOOT
+    write /metadata/bootstat/clo_umi_trace_v2_boot reached
+
+on property:init.svc.vold=running
+    write /metadata/bootstat/clo_umi_trace_v2_vold_running reached
+
+on property:init.svc.vold=stopped
+    write /metadata/bootstat/clo_umi_trace_v2_vold_stopped reached
+
+on property:init.svc.keymaster-4-0=running
+    write /metadata/bootstat/clo_umi_trace_v2_keymaster_running reached
+    write /cache/clo_umi_421_keymaster_running CLO_UMI_421_KEYMASTER_RUNNING
+
+on property:init.svc.keymaster-4-0=stopped
+    write /metadata/bootstat/clo_umi_trace_v2_keymaster_stopped reached
+    write /cache/clo_umi_421_keymaster_stopped CLO_UMI_421_KEYMASTER_STOPPED
+
+on property:init.svc.keystore2=running
+    write /metadata/bootstat/clo_umi_trace_v2_keystore2_running reached
+    write /cache/clo_umi_421_keystore2_running CLO_UMI_421_KEYSTORE2_RUNNING
+
+on property:sys.boot_completed=1
+    write /metadata/bootstat/clo_umi_trace_v2_boot_completed reached

@@ -10,6 +10,15 @@ TARGET_HAS_UDFPS := true
 # Inherit from sm8250-common
 $(call inherit-product, device/xiaomi/sm8250-common/kona.mk)
 
+# CLO-UMI-1260: stock SM8250 QTI HIDL Bluetooth audio sessions consume
+# AVDTP delay in 100us units and convert to ms internally. Use CLO's
+# existing legacy compatibility option; keep AOSP HIDL/AIDL in ns.
+$(call soong_config_set_bool,qssi_bluetooth,enable_delay_in_ms,true)
+
+# CLO-UMI-1055: install UMI's stock FM HIDL library in /odm/lib64 via Soong,
+# avoiding the generated HIDL interface module's /vendor/lib64 install path.
+PRODUCT_PACKAGES += vendor.qti.hardware.fm@1.0-umi
+
 # AAPT
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
@@ -25,15 +34,12 @@ TARGET_SCREEN_WIDTH := 1080
 # Camera
 PRODUCT_PACKAGES += \
     libMegviiFacepp-0.5.2 \
-    libmegface
+    libmegface \
+    libpiex_shim
 
 # Display
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,qdcm_calib_data_*.xml,$(LOCAL_PATH)/qdcm/,$(TARGET_COPY_OUT_VENDOR)/etc/)
-
-# DSP Volume Synchronizer
-PRODUCT_PACKAGES += \
-    DSPVolumeSynchronizer
 
 # Init
 $(call soong_config_set,xiaomi_kona,variant_lib,//$(LOCAL_PATH):libvariant_xiaomi_umi)
@@ -42,9 +48,6 @@ $(call soong_config_set,xiaomi_kona,variant_lib,//$(LOCAL_PATH):libvariant_xiaom
 PRODUCT_PACKAGES += \
     ApertureOverlayDevice \
     FrameworkResOverlayDevice \
-    LineageSettingsOverlayDevice \
-    LineageSDKOverlayDevice \
-    LineageSystemUIOverlayDevice \
     SystemUIOverlayDevice
 
 DEVICE_PACKAGE_OVERLAYS += \
@@ -55,14 +58,23 @@ DEVICE_PACKAGE_OVERLAYS += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.barometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.barometer.xml
 
+# UMI always has NFC; do not rely on the optional ODM SKU selector.
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.nfc.ese.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.nfc.ese.xml \
+    frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.nfc.hce.xml \
+    frameworks/native/data/etc/android.hardware.nfc.hcef.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.nfc.hcef.xml \
+    frameworks/native/data/etc/android.hardware.nfc.uicc.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.nfc.uicc.xml \
+    frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.nfc.xml \
+    frameworks/native/data/etc/android.hardware.se.omapi.ese.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.se.omapi.ese.xml \
+    frameworks/native/data/etc/com.android.nfc_extras.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/com.android.nfc_extras.xml \
+    frameworks/native/data/etc/com.nxp.mifare.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/com.nxp.mifare.xml
+
 # Shipping API level
 PRODUCT_SHIPPING_API_LEVEL := 29
 
-# PowerShare
+# PowerShare: use AOSPA's native AIDL service instead of LineageOS HAL.
 PRODUCT_PACKAGES += \
-    vendor.lineage.powershare-service.default
-
-$(call soong_config_set,lineage_powershare,powershare_path,/sys/class/power_supply/wireless/reverse_chg_mode)
+    vendor.aospa.powershare-service
 
 # Rootdir
 PRODUCT_PACKAGES += \
@@ -112,8 +124,11 @@ $(call inherit-product-if-exists, packages/apps/ViPER4AndroidFX/config.mk)
 #$(call inherit-product-if-exists, vendor/xiaomi/miuicamera-sm8250/miuicamera.mk)
 $(call inherit-product-if-exists, device/xiaomi/camera/miuicamera.mk)
 
+# CLO-UMI-1136: retain the local RisingOS UMI Mialgo fallback.
+PRODUCT_VENDOR_PROPERTIES += persist.vendor.camera.mialgoengine.bypass=1
+
 # Miuiapps
-$(call inherit-product, vendor/xiaomi/miuiapps/config.mk)
+$(call inherit-product-if-exists, vendor/xiaomi/miuiapps/config.mk)
 
 # GcamGo
 $(call inherit-product-if-exists, vendor/gcgop/config.mk)
@@ -122,12 +137,18 @@ $(call inherit-product-if-exists, vendor/gcgop/config.mk)
 PRODUCT_SYSTEM_PROPERTIES += \
     dalvik.vm.systemservercompilerfilter=speed
 
-# Xiaomi Features: UMI stock call-volume boost (opt-in).
-ifeq ($(filter packages/apps/XiaomiParts,$(PRODUCT_SOONG_NAMESPACES)),)
-PRODUCT_SOONG_NAMESPACES += packages/apps/XiaomiParts
-endif
-PRODUCT_PACKAGES += UmiVoiceBoost
-
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/rootdir/etc/init/clo_umi_boot_milestones.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/clo_umi_boot_milestones.rc
 
+# CLO-UMI-960: persist boot-stage markers in /metadata/bootstat and /cache.
+# Unlike pstore, these files can identify a failed normal boot after entering recovery.
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/rootdir/etc/clo_umi_boottrace.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/clo_umi_boottrace.rc
+
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/rootdir/etc/init/init.clo_umi_ncm.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.clo_umi_ncm.rc
+
+# CLO-UMI-1024: UMI-only legacy Qualcomm FBE_ICE Keymaster wrapper.
+# Only the original QTI backend is used; other products retain the stock service.
+ifneq ($(filter aospa_umi aospa_umi_vanilla,$(TARGET_PRODUCT)),)
+PRODUCT_PACKAGES += \
+    umi_keymaster_storage_service \
+    libqtikeymaster4
+endif

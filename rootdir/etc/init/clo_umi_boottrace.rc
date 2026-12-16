@@ -1,0 +1,20 @@
+# CLO-UMI-276: device-specific, second-stage init markers.
+# Markers go to existing kernel ring buffer (pstore console if available) (not /data, not stdout).
+# There is intentionally no exec, service, USB gadget reconfiguration or reboot.
+on early-init
+    write /dev/kmsg "CLO_UMI_276_EARLY_INIT"
+
+on init
+    write /dev/kmsg "CLO_UMI_276_INIT"
+
+on late-init
+    write /dev/kmsg "CLO_UMI_276_LATE_INIT"
+
+on post-fs
+    write /dev/kmsg "CLO_UMI_276_POST_FS"
+
+on post-fs-data
+    write /dev/kmsg "CLO_UMI_276_POST_FS_DATA"
+
+on boot
+    write /dev/kmsg "CLO_UMI_276_BOOT"

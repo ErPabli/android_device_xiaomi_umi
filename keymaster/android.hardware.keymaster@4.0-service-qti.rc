@@ -1,0 +1,19 @@
+# CLO-UMI-750: start Keymaster after the QSEE daemon process is running.
+# Process startup ordering only; this does not prove QSEE listener readiness.
+on property:init.svc.vendor.qseecomd=running
+    start keymaster-4-0
+
+service keymaster-4-0 /vendor/bin/hw/umi_keymaster_storage_service --serve-tee
+    interface android.hardware.keymaster@4.0::IKeymasterDevice default
+    class early_hal
+    user system
+    group system drmrpc
+    stdio_to_kmsg
+
+# CLO-UMI-476: AOSP-style readiness barrier before mount_all --late.
+service umi_wait_for_keymaster /vendor/bin/hw/umi_keymaster_storage_service --wait-for-hal
+    disabled
+    oneshot
+    user system
+    group system drmrpc
+    stdio_to_kmsg

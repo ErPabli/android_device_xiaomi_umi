@@ -1,0 +1,18 @@
+// UMI-only replacement for the stock executable; its backend remains unchanged.
+cc_binary {
+    name: "umi_keymaster_storage_service",
+    vendor: true,
+    compile_multilib: "64",
+    relative_install_path: "hw",
+    overrides: ["android.hardware.keymaster@4.0-service-qti"],
+    srcs: ["service.cpp", "KeymasterStorageWrapper.cpp"],
+    shared_libs: [
+        "android.hardware.keymaster@4.0",
+        "libhidlbase",
+        "libutils",
+        "libdl",
+    ],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    // device.mk explicitly retains libqtikeymaster4 for dlopen.
+    // The single init RC is selected by the existing vendor PRODUCT_COPY_FILES.
+}
