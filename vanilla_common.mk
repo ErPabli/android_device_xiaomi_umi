@@ -104,6 +104,11 @@ ifeq ($(TARGET_DISABLES_GMS),true)
 # Preserve AOSP mainline modules and the hardware charger resources.
 PRODUCT_PACKAGES += LatinIME Dialer messaging CLOUmiVanillaProvision vendor_charger_res_images Glimpse
 
+# CLO-UMI: Vanilla excludes vendor/google/pixel, which is where the GApps build
+# gets all its ringtones/notifications/alarms. Without this the pickers are empty.
+# Ship the AOSP default sound set instead.
+$(call inherit-product-if-exists, frameworks/base/data/sounds/AllAudio.mk)
+
 # CLO-UMI-1268: leave remote provisioning to AOSP defaults.
 else
 # Google - GMS, Pixel, and Mainline Modules
