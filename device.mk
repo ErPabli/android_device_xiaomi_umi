@@ -58,6 +58,10 @@ PRODUCT_COPY_FILES += \
 # Shipping API level
 PRODUCT_SHIPPING_API_LEVEL := 29
 
+# CLO-UMI perf: el kernel va sin STACKPROTECTOR/CFI/SCS (como N0Kernel);
+# no exigir los requisitos VINTF de kernel al generar la OTA.
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
 # PowerShare
 PRODUCT_PACKAGES += \
     vendor.lineage.powershare-service.default
