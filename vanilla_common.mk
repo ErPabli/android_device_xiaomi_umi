@@ -104,6 +104,12 @@ ifeq ($(TARGET_DISABLES_GMS),true)
 # Preserve AOSP mainline modules and the hardware charger resources.
 PRODUCT_PACKAGES += LatinIME Dialer messaging CLOUmiVanillaProvision vendor_charger_res_images Glimpse
 
+# CLO-UMI: Vanilla has no GSF, and Gcam/LMC aborts at start without the
+# com.google.android.gsf.gservices provider. Gcam Services Provider (MIT,
+# github.com/lukaspieper/Gcam-Services-Provider, prebuilt presigned APK in
+# vanilla_apps/GcamServicesProvider) supplies what Gcam needs.
+PRODUCT_PACKAGES += GcamServicesProvider
+
 # CLO-UMI: Vanilla excludes vendor/google/pixel, which is where the GApps build
 # gets all its ringtones/notifications/alarms. Without this the pickers are empty.
 # Ship the AOSP default sound set instead.

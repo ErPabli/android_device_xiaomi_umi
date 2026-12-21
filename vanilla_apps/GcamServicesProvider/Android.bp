@@ -1,0 +1,21 @@
+package {
+    default_applicable_licenses: ["device_xiaomi_umi_gcam_services_provider_license"],
+}
+
+license {
+    name: "device_xiaomi_umi_gcam_services_provider_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-MIT"],
+    license_text: ["LICENSE"],
+}
+
+android_app_import {
+    name: "GcamServicesProvider",
+    apk: "GcamServicesProvider.apk",
+    presigned: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    product_specific: true,
+}
