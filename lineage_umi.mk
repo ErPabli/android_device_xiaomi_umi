@@ -61,7 +61,7 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 # Rising stuff
 RISING_MAINTAINER := "gpablo1"
-RISING_BATTERY := 4780mah
+RISING_BATTERY_CAPACITY := 4780
 RISING_STORAGE := 256gb
 RISING_RAM := 8gb
 RISING_DISPLAY := 2340×1080
@@ -73,8 +73,8 @@ RISING_CHIPSET := "Snapdragon 865 5G"
 
 # Rising specific prop overrides
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="umi-user 13 RKQ1.211001.001 V816.0.3.0.TJBMIXM release-keys" \
-    BuildFingerprint=Xiaomi/umi_global/umi:13/RKQ1.211001.001/V816.0.3.0.TJBMIXM:user/release-keys \
+    BuildDesc="umi-user 13 RKQ1.211001.001 V14.0.5.0.TJBMIXM release-keys" \
+    BuildFingerprint=Xiaomi/umi_global/umi:13/RKQ1.211001.001/V14.0.5.0.TJBMIXM:user/release-keys \
     DeviceName=umi \
     DeviceProduct=umi \
     SystemDevice=umi \
