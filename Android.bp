@@ -20,3 +20,18 @@ runtime_resource_overlay {
     manifest: "rro_overlays/CLOUmiWebViewProviderOverlay/AndroidManifest.xml",
     resource_dirs: ["rro_overlays/CLOUmiWebViewProviderOverlay/res"],
 }
+
+// CLO-UMI: MIUI color modes (see rro_overlays/CLOUmiColorModesOverlay).
+runtime_resource_overlay {
+    name: "CLOUmiColorModesOverlay",
+    product_specific: true,
+    manifest: "rro_overlays/CLOUmiColorModesOverlay/AndroidManifest.xml",
+    resource_dirs: ["rro_overlays/CLOUmiColorModesOverlay/res"],
+}
+
+runtime_resource_overlay {
+    name: "CLOUmiColorModesSettingsOverlay",
+    product_specific: true,
+    manifest: "rro_overlays/CLOUmiColorModesSettingsOverlay/AndroidManifest.xml",
+    resource_dirs: ["rro_overlays/CLOUmiColorModesSettingsOverlay/res"],
+}

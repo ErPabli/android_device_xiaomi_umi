@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The CLO-UMI Project
+     SPDX-License-Identifier: Apache-2.0
+
+     MIUI color modes (render intents of the stock umi QDCM calibration),
+     relayed to the Xiaomi displayfeature HAL by CLOUmiColorService.
+     Values from Solina-Development/android_device_xiaomi_sm8250-common c406d3a.
+     Product + priority 999 so it outranks AOSPAFrameworksOverlay (600).
+-->
+<resources>
+    <integer-array name="config_availableColorModes">
+        <item>258</item> <!-- smart_MC -->
+        <item>256</item> <!-- hal_native -->
+        <item>257</item> <!-- hal_srgb -->
+        <item>266</item> <!-- expert_native -->
+        <item>269</item> <!-- expert_wcg_srgb -->
+        <item>268</item> <!-- expert_dcip3 -->
+        <item>267</item> <!-- expert_srgb -->
+    </integer-array>
+
+    <!-- COLOR_MODE_NATURAL/BOOSTED/SATURATED/AUTOMATIC saved by older builds -->
+    <integer-array name="config_mappedColorModes">
+        <item>257</item>
+        <item>256</item>
+        <item>256</item>
+        <item>258</item>
+    </integer-array>
+
+    <integer name="config_accessibilityColorMode">257</integer>
+
+    <integer-array name="config_displayCompositionColorModes">
+        <item>258</item>
+        <item>256</item>
+        <item>257</item>
+        <item>266</item>
+        <item>269</item>
+        <item>268</item>
+        <item>267</item>
+    </integer-array>
+    <integer-array name="config_displayCompositionColorSpaces">
+        <item>0</item> <!-- COLOR_MODE_DEFAULT -->
+        <item>0</item> <!-- COLOR_MODE_DEFAULT -->
+        <item>7</item> <!-- COLOR_MODE_SRGB -->
+        <item>0</item> <!-- COLOR_MODE_DEFAULT -->
+        <item>7</item> <!-- COLOR_MODE_SRGB -->
+        <item>9</item> <!-- COLOR_MODE_DISPLAY_P3 -->
+        <item>7</item> <!-- COLOR_MODE_SRGB -->
+    </integer-array>
+</resources>

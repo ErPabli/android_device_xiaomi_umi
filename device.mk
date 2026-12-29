@@ -72,6 +72,10 @@ PRODUCT_COPY_FILES += \
 # Shipping API level
 PRODUCT_SHIPPING_API_LEVEL := 29
 
+# CLO-UMI perf: el kernel va sin STACKPROTECTOR/CFI/SCS (como N0Kernel);
+# no exigir los requisitos VINTF de kernel al generar la OTA.
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
 # PowerShare: use AOSPA's native AIDL service instead of LineageOS HAL.
 PRODUCT_PACKAGES += \
     vendor.aospa.powershare-service
@@ -152,3 +156,8 @@ PRODUCT_PACKAGES += \
     umi_keymaster_storage_service \
     libqtikeymaster4
 endif
+
+# CLO-UMI: MIUI color modes (stock QDCM + displayfeature)
+PRODUCT_PACKAGES += \
+    CLOUmiColorModesOverlay \
+    CLOUmiColorModesSettingsOverlay
