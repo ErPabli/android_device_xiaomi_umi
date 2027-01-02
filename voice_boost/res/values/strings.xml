@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Call earpiece boost</string>
+    <string name="screen_title">Call volume boost</string>
+    <string name="boost_enabled">Boost call earpiece volume</string>
+    <string name="boost_summary">Apply extra volume at the highest call volume. Returns to normal when you lower the volume, change the audio output, or end the call.</string>
+    <string name="boost_scope">For phone calls through the built-in earpiece. Does not apply to speakerphone, headphones, music, voice messages, or internet calls.</string>
+    <string name="unsupported">This feature is available for the main user on Xiaomi Mi 10 (UMI) only.</string>
+    <string name="save_failed">Could not save the setting. Please try again.</string>
+    <string name="boost_entry_summary">Extra earpiece volume at the highest call volume</string>
+</resources>

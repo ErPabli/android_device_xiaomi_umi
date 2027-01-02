@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Refuerzo del auricular en llamadas</string>
+    <string name="screen_title">Refuerzo en llamadas</string>
+    <string name="boost_enabled">Reforzar el volumen del auricular</string>
+    <string name="boost_summary">Añade volumen extra al alcanzar el máximo en una llamada. Vuelve al nivel normal al bajar el volumen, cambiar la salida de audio o terminar la llamada.</string>
+    <string name="boost_scope">Para llamadas telefónicas por el auricular interno. No se aplica a manos libres, auriculares externos, música, mensajes de voz ni llamadas por internet.</string>
+    <string name="unsupported">Esta función solo está disponible para el usuario principal del Xiaomi Mi 10 (UMI).</string>
+    <string name="save_failed">No se ha podido guardar el ajuste. Inténtalo de nuevo.</string>
+    <string name="boost_entry_summary">Volumen extra en el auricular al máximo volumen de llamada</string>
+</resources>
